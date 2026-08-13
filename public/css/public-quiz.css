@@ -1,0 +1,253 @@
+/* WP Lead Capture Quiz Frontend Styling */
+
+.wp-quiz-container {
+	max-width: 650px;
+	margin: 20px auto;
+	padding: 25px;
+	background: #ffffff;
+	border: 1px solid #e1e1e1;
+	border-radius: 8px;
+	box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	color: #333333;
+	line-height: 1.5;
+}
+
+/* Progress bar */
+.wp-quiz-progress-bar-container {
+	background: #f1f1f1;
+	border-radius: 10px;
+	height: 8px;
+	width: 100%;
+	margin-bottom: 25px;
+	overflow: hidden;
+}
+
+.wp-quiz-progress-bar {
+	background: #0073aa;
+	height: 100%;
+	width: 0;
+	transition: width 0.3s ease;
+}
+
+/* Quiz steps */
+.wp-quiz-step {
+	display: none;
+}
+
+.wp-quiz-step.wp-quiz-active {
+	display: block;
+	animation: wpQuizFadeIn 0.3s ease-in-out;
+}
+
+@keyframes wpQuizFadeIn {
+	from { opacity: 0; transform: translateY(10px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+.wp-quiz-question-title {
+	font-size: 20px;
+	font-weight: 600;
+	margin-top: 0;
+	margin-bottom: 20px;
+	color: #222;
+}
+
+/* Answers Grid */
+.wp-quiz-answers-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 15px;
+	margin-bottom: 25px;
+}
+
+@media (max-width: 480px) {
+	.wp-quiz-answers-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+.wp-quiz-answer-option {
+	border: 2px solid #e1e1e1;
+	border-radius: 6px;
+	padding: 15px;
+	cursor: pointer;
+	text-align: center;
+	transition: all 0.2s ease;
+	background: #fff;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+.wp-quiz-answer-option:hover {
+	border-color: #0073aa;
+	background: #f9f9f9;
+}
+
+.wp-quiz-answer-option.wp-quiz-selected {
+	border-color: #0073aa;
+	background: #ebf5fa;
+	box-shadow: 0 0 5px rgba(0, 115, 170, 0.2);
+}
+
+.wp-quiz-answer-option img {
+	max-width: 100%;
+	max-height: 140px;
+	object-fit: cover;
+	border-radius: 4px;
+	margin-bottom: 10px;
+}
+
+.wp-quiz-answer-text {
+	font-weight: 500;
+	font-size: 15px;
+}
+
+/* Navigation buttons */
+.wp-quiz-nav-buttons {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 20px;
+}
+
+.wp-quiz-btn {
+	background: #0073aa;
+	color: #fff;
+	border: none;
+	padding: 10px 20px;
+	font-size: 14px;
+	font-weight: 600;
+	border-radius: 4px;
+	cursor: pointer;
+	transition: background 0.2s ease;
+}
+
+.wp-quiz-btn:hover {
+	background: #005177;
+}
+
+.wp-quiz-btn:disabled,
+.wp-quiz-btn.wp-quiz-hidden {
+	background: #cccccc;
+	cursor: not-allowed;
+	opacity: 0.5;
+	display: none;
+}
+
+.wp-quiz-btn-prev {
+	background: #72777c;
+}
+
+.wp-quiz-btn-prev:hover {
+	background: #464b50;
+}
+
+/* Lead Capture Form Styling */
+.wp-quiz-lead-form {
+	margin-bottom: 0;
+}
+
+.wp-quiz-form-group {
+	margin-bottom: 15px;
+}
+
+.wp-quiz-form-group label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 5px;
+	font-size: 14px;
+}
+
+.wp-quiz-form-group input[type="text"],
+.wp-quiz-form-group input[type="email"] {
+	width: 100%;
+	padding: 10px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	box-sizing: border-box;
+	font-size: 14px;
+}
+
+.wp-quiz-form-consent {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin-top: 15px;
+	margin-bottom: 20px;
+}
+
+.wp-quiz-form-consent input[type="checkbox"] {
+	margin-top: 3px;
+}
+
+.wp-quiz-form-consent span {
+	font-size: 13px;
+	color: #666;
+}
+
+/* Spinner and loading */
+.wp-quiz-loader {
+	display: none;
+	text-align: center;
+	padding: 30px 0;
+}
+
+.wp-quiz-loader.wp-quiz-active {
+	display: block;
+}
+
+.wp-quiz-spinner {
+	border: 4px solid #f3f3f3;
+	border-top: 4px solid #0073aa;
+	border-radius: 50%;
+	width: 40px;
+	height: 40px;
+	animation: wpQuizSpin 1s linear infinite;
+	margin: 0 auto 15px auto;
+}
+
+@keyframes wpQuizSpin {
+	0% { transform: rotate(0deg); }
+	100% { transform: rotate(360deg); }
+}
+
+/* Results Display */
+.wp-quiz-result {
+	text-align: center;
+	animation: wpQuizFadeIn 0.4s ease-in-out;
+}
+
+.wp-quiz-result img {
+	max-width: 100%;
+	max-height: 250px;
+	object-fit: cover;
+	border-radius: 6px;
+	margin-bottom: 20px;
+}
+
+.wp-quiz-result-title {
+	font-size: 24px;
+	font-weight: 700;
+	color: #222;
+	margin-bottom: 15px;
+}
+
+.wp-quiz-result-description {
+	font-size: 16px;
+	color: #555;
+	line-height: 1.6;
+}
+
+.wp-quiz-error-message {
+	background: #fbeae5;
+	border-left: 4px solid #d63638;
+	color: #8a1f11;
+	padding: 12px;
+	border-radius: 4px;
+	margin-bottom: 15px;
+	font-size: 14px;
+	display: none;
+}
